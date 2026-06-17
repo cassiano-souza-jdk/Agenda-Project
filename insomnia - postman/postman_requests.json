@@ -1,0 +1,197 @@
+{
+  "info": {
+    "name": "Agenda API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nome\": \"Teste\",\n    \"email\": \"teste@teste.com\",\n    \"senha\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/certify/register",
+              "host": ["{{base_url}}"],
+              "path": ["certify", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.environment.set(\"token\", jsonData.token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"teste@teste.com\",\n    \"senha\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/certify/login",
+              "host": ["{{base_url}}"],
+              "path": ["certify", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Compromissos",
+      "item": [
+        {
+          "name": "Listar Compromissos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/compromissos?page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "compromissos"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Criar Compromisso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"titulo\": \"Reunião de Alinhamento\",\n    \"descricao\": \"Reunião semanal da equipe\",\n    \"inicio\": \"2026-06-20T10:00:00Z\",\n    \"fim\": \"2026-06-20T11:00:00Z\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/compromissos",
+              "host": ["{{base_url}}"],
+              "path": ["api", "compromissos"]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Compromisso",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"titulo\": \"Reunião de Alinhamento (Atualizada)\",\n    \"descricao\": \"Reunião semanal da equipe com nova pauta\",\n    \"inicio\": \"2026-06-20T10:30:00Z\",\n    \"fim\": \"2026-06-20T11:30:00Z\",\n    \"status\": \"AGENDADO\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/compromissos/ID_AQUI",
+              "host": ["{{base_url}}"],
+              "path": ["api", "compromissos", "ID_AQUI"]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"status\": \"CONCLUIDO\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/compromissos/ID_AQUI/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "compromissos", "ID_AQUI", "status"]
+            }
+          }
+        },
+        {
+          "name": "Deletar Compromisso",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/compromissos/ID_AQUI",
+              "host": ["{{base_url}}"],
+              "path": ["api", "compromissos", "ID_AQUI"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

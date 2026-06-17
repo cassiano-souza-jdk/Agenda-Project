@@ -1,0 +1,6 @@
+@echo off
+echo Iniciando PostgreSQL...
+"C:\Users\Windows\Downloads\Agenda Project\postgres\pgsql\bin\pg_ctl.exe" start -D "C:\Users\Windows\Downloads\Agenda Project\postgres\pgsql\data" -l "C:\Users\Windows\Downloads\Agenda Project\postgres\pgsql\data\logfile.log"
+echo.
+echo Pressione qualquer tecla para fechar esta janela...
+pause >nul

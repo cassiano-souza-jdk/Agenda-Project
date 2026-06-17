@@ -1,0 +1,10 @@
+# Ambiente de Desenvolvimento e OS
+.DS_Store
+Thumbs.db
+
+# Banco de dados embarcado (Portable Postgres)
+postgres/
+
+# Coleções do Postman e Insomnia
+# Descomente a linha abaixo se não quiser enviá-las para o GitHub
+# insomnia - postman/

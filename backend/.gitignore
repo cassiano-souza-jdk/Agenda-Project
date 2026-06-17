@@ -1,0 +1,18 @@
+# Dependências
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build e Ambiente
+dist/
+.env
+.env.*
+!.env.example
+
+# Arquivos de banco de dados locais
+prisma/*.db
+prisma/*.db-journal
+
+# Temporários e OS
+.DS_Store
+Thumbs.db
